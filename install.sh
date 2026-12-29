@@ -8,16 +8,12 @@ command -v kwriteconfig6 >/dev/null || { echo "KDE Plasma 6 is required"; exit 1
 install -Dm644 kwin/metadata.json ~/.local/share/kwin/scripts/ff-keepalive/metadata.json
 install -Dm644 kwin/contents/code/main.js ~/.local/share/kwin/scripts/ff-keepalive/contents/code/main.js
 install -Dm644 keepalive.html ~/.local/share/ff-keepalive/keepalive.html
-install -d ~/.config/systemd/user ~/.config/autostart
+install -d ~/.config/systemd/user
 sed "s|/usr/bin/firefox|$FF|" ff-keepalive.service > ~/.config/systemd/user/ff-keepalive.service
-cat > ~/.config/autostart/ff-keepalive.desktop <<DESKTOP
-[Desktop Entry]
-Type=Application
-Name=Firefox keepalive
-Exec=$FF --new-window "file://$HOME/.local/share/ff-keepalive/keepalive.html"
-X-KDE-autostart-phase=2
-DESKTOP
+sed "s|/usr/bin/firefox|$FF|" ff-keepalive-login.service > ~/.config/systemd/user/ff-keepalive-login.service
+rm -f ~/.config/autostart/ff-keepalive.desktop  # used by older versions
 systemctl --user daemon-reload
+systemctl --user enable ff-keepalive-login.service
 kwriteconfig6 --file kwinrc --group Plugins --key ff-keepaliveEnabled true
 "$QDBUS" org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript ff-keepalive >/dev/null
 "$QDBUS" org.kde.KWin /KWin reconfigure

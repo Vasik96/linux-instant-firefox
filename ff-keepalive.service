@@ -4,5 +4,5 @@ Description=Open a new Firefox keepalive window
 [Service]
 Type=oneshot
 # hand the window to the running Firefox
-ExecStart=/usr/bin/firefox --new-window file://%h/.local/share/ff-keepalive/keepalive.html
+ExecStart=/usr/bin/firefox --private-window file://%h/.local/share/ff-keepalive/keepalive.html
 KillMode=process
